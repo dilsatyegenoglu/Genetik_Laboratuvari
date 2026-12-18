@@ -6,7 +6,8 @@ Genetik Laboratuvarı - Öğretici Streamlit Uygulaması
 
 Ön lisans Genetik dersi için etkileşimli öğretim aracı: genetiğe giriş, tarihçe,
 hücre, kromozom, hücre döngüsü, mitoz, mayoz, gametogenez, nükleik asitler,
-sentral dogma ve mutasyon, temel terimler. Her konunun sonunda 10 seçmeli
+sentral dogma ve mutasyon, Mendel ve monohibrit çaprazlama (Mendel'den sapmalar),
+temel terimler. Her konunun sonunda 10 seçmeli
 alıştırma ve adım adım çözüm.
 
 Kurulum   : pip install -r requirements.txt
@@ -228,7 +229,7 @@ def alistirma_blogu(anahtar, baslik, uretici):
     st.divider()
     st.subheader(f"✍️ Alıştırmalar: {baslik}")
     st.caption("Her soruda bir seçenek işaretleyin. Yanıtınız kilitlenir; doğru ya da yanlış "
-               "olduğu ve **adım adım çözüm** o zaman açılır. Önce kâğıt-kalemle hesaplayın!")
+               "olduğu ve **adım adım çözüm** o zaman açılır. Önce kağıt-kalemle hesaplayın!")
     k = f"al_{anahtar}"
     st.radio("Kaç soru?", ADET_SECENEK, horizontal=True, key=f"{k}_adet",
              on_change=_al_yenile, args=(k, uretici))
@@ -514,7 +515,7 @@ def svg_mitoz(evre):
         s.append(_kromatin(cx - 10, cy, 72, 3))
         s.append(f'<circle cx="{cx + 12}" cy="{cy - 14}" r="15" fill="#3E4C8A"/>')
         s.append(_sentrozom(cx + 120, cy - 70))
-        s.append(_yazi(cx, H - 22, "kromatin gevşek hâldedir; DNA S evresinde eşlenir", 12, "#333"))
+        s.append(_yazi(cx, H - 22, "kromatin gevşek haldedir; DNA S evresinde eşlenir", 12, "#333"))
         s.append(_yazi(cx, H - 6, "(G1 → S → G2)", 12, "#333"))
         s.append(_yazi(cx + 120, cy - 92, "sentrozom", 12, "#333"))
         s.append(_yazi(cx + 12, cy - 36, "çekirdekçik", 11, "#333"))
@@ -527,7 +528,7 @@ def svg_mitoz(evre):
             s.append(_g(kromozom_cift(0, -L * 0.4, L, w, r), donus=d, tx=x, ty=y))
         s.append(_sentrozom(cx - 120, cy - 80))
         s.append(_sentrozom(cx + 120, cy - 80))
-        s.append(_yazi(cx, H - 22, "kromozomlar kısalıp kalınlaşır, görünür hâle gelir", 12, "#333"))
+        s.append(_yazi(cx, H - 22, "kromozomlar kısalıp kalınlaşır, görünür hale gelir", 12, "#333"))
         s.append(_yazi(cx, H - 6, "çekirdek zarı dağılmaya başlar · sentrozomlar kutuplara gider",
                        12, "#333"))
     elif evre == "Prometafaz":
@@ -697,13 +698,13 @@ def svg_mayoz(evre, dizilim=(0, 0), krossing=True):
             s.append(_cift_ciz(cx + 95, y, L, kr))
         s.append(_sentrozom(*sol))
         s.append(_sentrozom(*sag))
-        s.append(_yazi(cx, H - 6, "HOMOLOGLAR ayrılır; kardeş kromatitler hâlâ bağlı", 12, "#333"))
+        s.append(_yazi(cx, H - 6, "HOMOLOGLAR ayrılır; kardeş kromatitler hala bağlı", 12, "#333"))
     elif evre == "Telofaz I":
         for kx, grup in ((cx - 112, sol_grup), (cx + 112, sag_grup)):
             s.append(_hucre(kx, cy, 100, 108))
             for (L, kr), dx in zip(grup, (-14, 14)):
                 s.append(_cift_ciz(kx + dx, cy - L / 2, L, kr))
-        s.append(_yazi(cx, H - 6, "iki hücre, her biri n kromozomlu (kromozomlar hâlâ iki kromatitli)",
+        s.append(_yazi(cx, H - 6, "iki hücre, her biri n kromozomlu (kromozomlar hala iki kromatitli)",
                        12, "#333"))
     elif evre in ("Profaz II", "Metafaz II"):
         for kx, grup in ((cx - 112, sol_grup), (cx + 112, sag_grup)):
@@ -2171,7 +2172,7 @@ def gen_kromozom(r):
                                      "Bitkilerin kromozomu her zaman daha azdır",
                                      "Memeliler en çok kromozoma sahiptir"],
                ["Örnek: tavukta 2n = 78, insanda 2n = 46."]),
-        _secim(r, "DNA ve proteinlerden oluşan, bölünmeyen hücrede gevşek hâldeki yapıya ne denir?",
+        _secim(r, "DNA ve proteinlerden oluşan, bölünmeyen hücrede gevşek haldeki yapıya ne denir?",
                "Kromatin", ["Kromozom", "Çekirdekçik", "Sentrozom"],
                ["Bölünme sırasında kromatin yoğunlaşarak kromozomları oluşturur."]),
     ]
@@ -2237,7 +2238,7 @@ def gen_mitoz(r):
                   [_md("DNA eşlendiği için her kromozom iki kardeş kromatitlidir:"),
                    _tx(rf"2\times 2n = 2\times{n2} = {2 * n2}")], yanlis=[n2, n2 // 2, 4 * n2]),
         soru_sayi(f"{t} (2n = {n2}) hücresinde METAFAZ evresinde kaç kromozom bulunur?", n2,
-                  [_md("Sentromerden bağlı iki kromatit TEK kromozom sayılır: hâlâ 2n.")],
+                  [_md("Sentromerden bağlı iki kromatit TEK kromozom sayılır: hala 2n.")],
                   yanlis=[2 * n2, n2 // 2, 4 * n2]),
         soru_sayi(f"{t2} (2n = {m2}) hücresinde ANAFAZ evresinde hücrede toplam kaç kromozom bulunur?",
                   2 * m2, [_md("Kardeş kromatitler ayrılınca her biri bir kromozom olur:"),
@@ -2250,11 +2251,11 @@ def gen_mitoz(r):
                   yanlis=[2 * k, k ** 2, 2 ** k - 1]),
     ]
     havuz = [
-        _secim(r, "Kromozomların ekvatorda tek sıra hâlinde dizildiği evre hangisidir?", "Metafaz",
+        _secim(r, "Kromozomların ekvatorda tek sıra halinde dizildiği evre hangisidir?", "Metafaz",
                ["Profaz", "Anafaz", "Telofaz"], ["Kromozom sayımı bu evrede yapılır."]),
         _secim(r, "Kardeş kromatitlerin ayrılıp zıt kutuplara çekildiği evre hangisidir?", "Anafaz",
                ["Metafaz", "Profaz", "Telofaz"], ["Anafaz en hızlı evredir."]),
-        _secim(r, "Kromozomların kısalıp kalınlaşarak görünür hâle geldiği evre hangisidir?", "Profaz",
+        _secim(r, "Kromozomların kısalıp kalınlaşarak görünür hale geldiği evre hangisidir?", "Profaz",
                ["Telofaz", "Metafaz", "Anafaz"], ["Profazda çekirdek zarı ve çekirdekçik kaybolmaya başlar."]),
         _secim(r, "Yeni çekirdek zarlarının oluştuğu, kromozomların gevşediği evre hangisidir?",
                "Telofaz", ["Profaz", "Metafaz", "Anafaz"], ["Telofaz, profazın tersi gibidir."]),
@@ -2294,7 +2295,7 @@ def gen_mayoz(r):
                   yanlis=[n2, 4 * n2, n2 // 2]),
         soru_sayi(f"{t} (2n = {n2}) türünün Mayoz I sonunda oluşan her hücresinde kaç kromozom "
                   "vardır?", n2 // 2,
-                  [_md("Mayoz I'de homologlar ayrılır; kromozom sayısı yarıya iner (kromozomlar hâlâ "
+                  [_md("Mayoz I'de homologlar ayrılır; kromozom sayısı yarıya iner (kromozomlar hala "
                        "iki kromatitli).")], yanlis=[n2, 2 * n2, n2 // 4 if n2 >= 8 else n2 + 2]),
         soru_sayi(f"AaBb… şeklinde {h} gen çifti bakımından heterozigot (genler farklı "
                   "kromozomlarda) bir birey kaç çeşit gamet oluşturur?", 2 ** h,
@@ -2584,7 +2585,7 @@ _TUM_URETICILER = None
 
 def gen_tekrar(r):
     ureticiler = [gen_giris, gen_tarih, gen_hucre, gen_kromozom, gen_dongu, gen_mitoz, gen_mayoz,
-                  gen_gamet, gen_nukleik, gen_trans, gen_dogma, gen_kod, gen_terim]
+                  gen_gamet, gen_nukleik, gen_trans, gen_dogma, gen_kod, gen_mendel, gen_terim]
     secilen = [ureticiler[int(i)] for i in r.permutation(len(ureticiler))[:SORU_SAYISI]]
     return [u(r)[0] for u in secilen]
 
@@ -2811,12 +2812,12 @@ def ek_mitoz(r):
 
 def ek_mayoz(r):
     return _ek(r, [
-        ("Kiazmaların görünür hâle geldiği Profaz I alt evresi hangisidir?", "Diploten",
+        ("Kiazmaların görünür hale geldiği Profaz I alt evresi hangisidir?", "Diploten",
          ["Leptoten", "Zigoten", "Pakiten"], ["Diplotende homologlar ayrılmaya başlar."]),
         ("Krossing-overın gerçekleştiği alt evre hangisidir?", "Pakiten",
          ["Leptoten", "Diakinez", "Zigoten"], ["Pakitende tetradlar belirgindir."]),
         ("Çekirdek zarının dağılmasıyla Profaz I'i bitiren alt evre hangisidir?", "Diakinez",
-         ["Diploten", "Pakiten", "Leptoten"], ["Kromozomlar en kalın hâlindedir."]),
+         ["Diploten", "Pakiten", "Leptoten"], ["Kromozomlar en kalın halindedir."]),
         ("Homolog kromozomların boylu boyunca eşleşmesine ne denir?", "Sinaps",
          ["Kiazma", "Sitokinez", "Replikasyon"], ["Sinaps zigotende başlar."]),
         ("Mayoz I'e neden 'indirgeme bölünmesi' denir?", "Kromozom sayısı yarıya iner",
@@ -3037,7 +3038,7 @@ def sayfa_genetige_giris():
 Genetik bilimi üç temel soruyla ilgilenir:
 1. Canlının özellikleri (karakterleri) nasıl **belirlenir**?
 2. Bu özellikler bir dölden diğerine nasıl **aktarılır**?
-3. Genetik materyal bugünkü hâline nasıl bir **değişimle** gelmiştir?""")
+3. Genetik materyal bugünkü haline nasıl bir **değişimle** gelmiştir?""")
 
     st.header("Kalıtım")
     st.markdown("""
@@ -3193,7 +3194,7 @@ bakım, iklim, hastalık) bu potansiyelin ne kadarının ortaya çıkacağını 
              ("Moleküler genetik", "DNA, RNA, genlerin yapısı ve ifadesi, biyoteknoloji")])
     st.markdown("""
 **Hayvan genetiği**, hayvanlarda kalıtım kurallarını inceler. **Hayvan yetiştiriciliği** ise bu
-kuralları hayvanları **ıslah etmek** (daha verimli hâle getirmek) için uygular. Bitkilerde de
+kuralları hayvanları **ıslah etmek** (daha verimli hale getirmek) için uygular. Bitkilerde de
 aynı ilişki **bitki genetiği** ile **bitki ıslahı** arasında vardır. Bu alanlar birbirinin
 ayrılmaz parçalarıdır.""")
     alistirma_blogu("giris", "Genetiğe giriş", gen_giris)
@@ -3263,7 +3264,7 @@ Hücre biliminin temeli ise **Schleiden** (1838, bitkiler) ve **Schwann**'ın (1
         else:
             for i, k in enumerate(liste, 1):
                 st.markdown(f"**{i}. {ORGANELLER[k][0]}:** {ORGANELLER[k][1]}")
-    st.caption("Şemalar ölçeksizdir; yapıların büyüklükleri ve sayıları temsilîdir.")
+    st.caption("Şemalar ölçeksizdir; yapıların büyüklükleri ve sayıları temsilidir.")
     st.header("Hücrenin üç temel kısmı")
     kartlar([("Hücre zarı", "Hücreyi dış ortamdan ayıran, seçici geçirgen, esnek zar"),
              ("Sitoplazma", "Organellerin bulunduğu, hücre zarı ile çekirdek arasındaki sıvı ortam"),
@@ -3285,7 +3286,7 @@ Hücre biliminin temeli ise **Schleiden** (1838, bitkiler) ve **Schwann**'ın (1
 def sayfa_kromozom():
     st.title("4 · Kromozom")
     st.markdown("""
-Çekirdekteki DNA, proteinlerle birlikte **kromatin** hâlinde bulunur. Hücre bölünürken kromatin
+Çekirdekteki DNA, proteinlerle birlikte **kromatin** halinde bulunur. Hücre bölünürken kromatin
 kısalıp kalınlaşır ve mikroskopta görülebilen **kromozomları** oluşturur. DNA eşlendikten sonra
 her kromozom, **sentromerden** birbirine bağlı iki özdeş **kardeş kromatitten** oluşur.""")
     svg_goster(svg_kromozom_yapisi())
@@ -3434,12 +3435,12 @@ takılınca motor çalışır, hücre bir sonraki evreye geçer.""")
 _MITOZ_ACIKLAMA = {
     "İnterfaz": "Bölünme öncesi hazırlık. DNA S evresinde eşlenir; kromatin gevşek olduğu için "
                 "kromozomlar tek tek görülmez. Sentrozom da eşlenir.",
-    "Profaz": "Kromatin kısalıp kalınlaşır, kromozomlar görünür hâle gelir (her biri iki kardeş "
+    "Profaz": "Kromatin kısalıp kalınlaşır, kromozomlar görünür hale gelir (her biri iki kardeş "
               "kromatitli). Sentrozomlar zıt kutuplara gider, iğ iplikleri oluşmaya başlar. "
               "Çekirdekçik kaybolur.",
     "Prometafaz": "Çekirdek zarı tamamen dağılır. İğ iplikleri kromozomların sentromer "
                   "bölgesindeki kinetokorlara bağlanır.",
-    "Metafaz": "Kromozomlar hücrenin ekvatorunda (metafaz plağı) tek sıra hâlinde dizilir. "
+    "Metafaz": "Kromozomlar hücrenin ekvatorunda (metafaz plağı) tek sıra halinde dizilir. "
                "Kromozomların en net görüldüğü evredir; kromozom sayımı ve karyotip bu evrede "
                "yapılır.",
     "Anafaz": "En hızlı evredir. Sentromerler ayrılır; kardeş kromatitler iğ iplikleriyle zıt "
@@ -3500,9 +3501,9 @@ _MAYOZ_ACIKLAMA = {
     "Metafaz I": "Tetradlar (homolog çiftler) ekvatorda karşılıklı dizilir. Her çiftin hangi "
                  "üyesinin hangi kutba bakacağı rastgeledir (bağımsız dağılım).",
     "Anafaz I": "HOMOLOG kromozomlar birbirinden ayrılıp zıt kutuplara gider. Kardeş "
-                "kromatitler hâlâ sentromerden bağlıdır.",
+                "kromatitler hala sentromerden bağlıdır.",
     "Telofaz I": "İki hücre oluşur. Her hücrede kromozom sayısı yarıya inmiştir (n), ama "
-                 "kromozomlar hâlâ iki kromatitlidir. Mayoz I 'indirgeme bölünmesidir'.",
+                 "kromozomlar hala iki kromatitlidir. Mayoz I 'indirgeme bölünmesidir'.",
     "Profaz II": "İki bölünme arasında DNA eşlenmez. Her hücrede yeni iğ iplikleri oluşur.",
     "Metafaz II": "Kromozomlar her hücrenin ekvatorunda tek sıra dizilir (mitozdaki gibi).",
     "Anafaz II": "Sentromerler ayrılır; kardeş kromatitler zıt kutuplara gider.",
@@ -3542,11 +3543,11 @@ def sayfa_mayoz():
     st.subheader("Profaz I'in alt evreleri")
     tablo(pd.DataFrame({
         "Alt evre": ["1. Leptoten", "2. Zigoten", "3. Pakiten", "4. Diploten", "5. Diakinez"],
-        "Olaylar": ["Kromozomlar ince iplikler hâlinde görünmeye başlar",
+        "Olaylar": ["Kromozomlar ince iplikler halinde görünmeye başlar",
                     "Homolog kromozomlar eşleşmeye başlar (sinaps)",
                     "Eşleşme tamamlanır, tetradlar belirgindir; krossing-over bu evrede olur",
-                    "Homologlar ayrılmaya başlar; kiazmalar görünür hâle gelir",
-                    "Kromozomlar en kısa ve kalın hâlini alır; çekirdekçik ve çekirdek zarı "
+                    "Homologlar ayrılmaya başlar; kiazmalar görünür hale gelir",
+                    "Kromozomlar en kısa ve kalın halini alır; çekirdekçik ve çekirdek zarı "
                     "kaybolur"]}))
     st.caption("Sırayı hatırlamak için: Le-Zi-Pa-Di-Di")
     st.header("Krossing-over: yeni allel kombinasyonları")
@@ -3863,7 +3864,7 @@ def _kart_yeni():
 
 
 def sayfa_terimler():
-    st.title("13 · Temel terimler ve semboller")
+    st.title("14 · Temel terimler ve semboller")
     st.header("Genetik problemlerde kullanılan semboller")
     tablo(pd.DataFrame(SEMBOLLER, columns=["Sembol", "Anlamı"]))
     st.header("🃏 Hafıza kartları")
@@ -3888,7 +3889,7 @@ def sayfa_terimler():
 
 # ---------------------------------------------------------------------------
 def sayfa_tekrar():
-    st.title("14 · Genel tekrar")
+    st.title("15 · Genel tekrar")
     st.markdown("Bütün konulardan karışık sorular (10, 20 ya da 30). **🎲 Yeni sorular** ile istediğiniz kadar "
                 "tekrar edebilirsiniz.")
     alistirma_blogu("tekrar", "Karışık sorular", gen_tekrar)
@@ -4056,7 +4057,7 @@ def sayfa_kod():
     st.title("12 · Genetik kod ve kodon atölyesi")
     st.markdown("""
 DNA'da yalnızca **4 harf** (A, T, G, C) var; proteinlerde ise **20 çeşit amino asit**. Peki 4 harfle
-20 amino asit nasıl yazılır? Cevap: harfleri **üçerli gruplar** hâlinde okuyarak. Bu üçlü gruba
+20 amino asit nasıl yazılır? Cevap: harfleri **üçerli gruplar** halinde okuyarak. Bu üçlü gruba
 **kodon**, kodonlarla amino asitler arasındaki eşleşme kurallarının bütününe **genetik kod** denir.""")
 
     # ------------------------------------------------------------------ neden üçlü
@@ -4271,6 +4272,519 @@ def gen_kod(r):
     return _tamamla(r, sabit, havuz)
 
 
+
+# ===========================================================================
+# 13 · MENDEL: MONOHİBRİT ÇAPRAZLAMA VE MENDEL'DEN SAPMALAR
+# ===========================================================================
+from fractions import Fraction
+from math import gcd
+from functools import reduce
+
+# Her örnek: iki allel (ilk yazılan "1. allel"), üç genotip sınıfı için fenotip adı, rengi, yaşayıp yaşamadığı
+_MD_ORNEK = {
+    "Bezelye çiçek rengi · tam baskınlık": dict(
+        tip="tam", al=("M", "m"), tur="bezelye",
+        fen={2: ("mor", "#7E57C2", True), 1: ("mor", "#7E57C2", True), 0: ("beyaz", "#FFFFFF", True)},
+        not_="M baskın: tek M yeter. Mendel'in klasik 3 : 1 oranı."),
+    "Koyun yapağı rengi · tam baskınlık": dict(
+        tip="tam", al=("B", "b"), tur="koyun",
+        fen={2: ("beyaz", "#FFFFFF", True), 1: ("beyaz", "#FFFFFF", True), 0: ("siyah", "#333333", True)},
+        not_="Beyaz koç ve koyundan siyah kuzu doğabilir: ikisi de Bb ise."),
+    "Akşam sefası çiçek rengi · eksik baskınlık": dict(
+        tip="eksik", al=("K", "B"), tur="akşam sefası",
+        fen={2: ("kırmızı", "#D32F2F", True), 1: ("pembe", "#F48FB1", True), 0: ("beyaz", "#FFFFFF", True)},
+        not_="Heterozigot iki rengin arası tek bir ara renk gösterir (pembe). Oran 1 : 2 : 1."),
+    "Shorthorn sığırı kıl rengi · eş baskınlık": dict(
+        tip="es", al=("K", "B"), tur="sığır",
+        fen={2: ("kırmızı", "#B23A2E", True), 1: ("kırçıl", "kircil", True), 0: ("beyaz", "#FFFFFF", True)},
+        not_="Heterozigotta kırmızı ve beyaz kıllar ayrı ayrı, birlikte görünür (kırçıl). Oran 1 : 2 : 1."),
+    "Fare kürk rengi · baskın görünen letal allel": dict(
+        tip="bletal", al=("S", "s"), tur="fare",
+        fen={2: ("ölür (embriyo)", "#9E9E9E", False), 1: ("sarı", "#F2C94C", True), 0: ("gri", "#8D8D8D", True)},
+        not_="SS embriyoda ölür. Sarı × sarı → 2 sarı : 1 gri."),
+    "Mısır fide rengi · çekinik letal allel": dict(
+        tip="cletal", al=("A", "a"), tur="mısır",
+        fen={2: ("yeşil", "#4CAF50", True), 1: ("yeşil", "#4CAF50", True), 0: ("beyaz fide, ölür", "#E0E0E0", False)},
+        not_="aa fideler klorofilsizdir, tohumdaki besin bitince ölür. Fide döneminde 3 : 1, ergin dönemde hepsi yeşil."),
+}
+_MD_TIP_AD = {"tam": "tam baskınlık", "eksik": "eksik baskınlık", "es": "eş baskınlık (kodominantlık)",
+              "bletal": "baskın görünen letal allel", "cletal": "çekinik letal allel"}
+
+
+def _md_gt(o, k):
+    """k: 1. allelin kopya sayısı (2, 1, 0) → genotip yazısı."""
+    a, b = o["al"]
+    return {2: a + a, 1: a + b, 0: b + b}[k]
+
+
+def _md_nokta(renk, boy=22):
+    if renk == "kircil":
+        bg = "repeating-linear-gradient(45deg,#B23A2E 0 4px,#FFFFFF 4px 8px)"
+    else:
+        bg = renk
+    return (f'<span style="display:inline-block;width:{boy}px;height:{boy}px;border-radius:50%;'
+            f'background:{bg};border:1.5px solid #555;vertical-align:middle"></span>')
+
+
+def _md_oran(sayilar):
+    sayilar = [s for s in sayilar if s]
+    g = reduce(gcd, sayilar) if sayilar else 1
+    return " : ".join(str(s // g) for s in sayilar)
+
+
+def _md_punnett(o, k1, k2):
+    """Ebeveynlerin 1. allel kopya sayıları → gametler, 4 hücre (k), html tablo."""
+    a, b = o["al"]
+    g1 = [a if i < k1 else b for i in range(2)]
+    g2 = [a if i < k2 else b for i in range(2)]
+    hucre = []
+    satirlar = ""
+    for x in g1:
+        satir = f'<th style="padding:8px;background:rgba(59,111,182,0.12)">{x}</th>'
+        for y in g2:
+            k = (x == a) + (y == a)
+            hucre.append(k)
+            ad, renk, yasar = o["fen"][k]
+            stil = "" if yasar else "opacity:0.55;text-decoration:line-through;"
+            satir += (f'<td style="padding:8px 12px;text-align:center;border:1px solid #bbb;{stil}">'
+                      f'<b style="font-size:18px">{_md_gt(o, k)}</b><br>{_md_nokta(renk)} {ad}'
+                      f'{"" if yasar else " ✝"}</td>')
+        satirlar += f"<tr>{satir}</tr>"
+    bas = ('<th style="padding:8px">♀ \\ ♂</th>' +
+           "".join(f'<th style="padding:8px;background:rgba(217,87,122,0.12)">{y}</th>' for y in g2))
+    html = (f'<table style="border-collapse:collapse;font-size:15px;margin:6px auto">'
+            f'<tr>{bas}</tr>{satirlar}</table>')
+    return hucre, html, sorted(set(g1)), sorted(set(g2))
+
+
+def _md_ozet(o, hucre):
+    gt = {k: hucre.count(k) for k in (2, 1, 0) if hucre.count(k)}
+    fen = {}
+    for k, s in gt.items():
+        ad, renk, yasar = o["fen"][k]
+        if yasar:
+            fen[ad] = fen.get(ad, 0) + s
+    return gt, fen
+
+
+def html_md_sapmalar():
+    satir = [("Tam baskınlık", "Bezelye çiçek rengi", "Heterozigot baskın fenotipi gösterir", "3 : 1", "1 : 1"),
+             ("Eksik baskınlık", "Akşam sefası, aslanağzı", "Heterozigot ara fenotip (pembe)", "1 : 2 : 1", "1 : 1"),
+             ("Eş baskınlık", "Kırçıl sığır, AB kan grubu", "İki allelin ürünü de ayrı ayrı görünür", "1 : 2 : 1", "1 : 1"),
+             ("Baskın görünen letal", "Sarı fare", "Homozigot (SS) embriyoda ölür", "2 : 1", "1 : 1"),
+             ("Çekinik letal", "Mısırda beyaz fide", "aa fide döneminde ölür", "fidede 3 : 1, erginde 1 : 0", "1 : 1 (ölüm yok)"),
+             ("Çok allellik", "ABO kan grubu, tavşan kürk rengi", "Popülasyonda ikiden fazla allel; bireyde en fazla 2",
+              "allellere göre değişir", "allellere göre değişir")]
+    govde = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td style='text-align:center'>{d}</td>"
+                    f"<td style='text-align:center'>{e}</td></tr>" for a, b, c, d, e in satir)
+    return f"""
+<table style="width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px 0">
+<thead><tr style="background:rgba(59,111,182,0.12)"><th style="padding:6px">Kalıtım şekli</th><th>Örnek</th>
+<th>Heterozigotta ne olur?</th><th>Aa × Aa yavru oranı</th><th>Aa × aa yavru oranı</th></tr></thead>
+<tbody>{govde}</tbody></table>"""
+
+
+# --- ABO ve tavşan
+_ABO_YAZ = {"A": "Iᴬ", "B": "Iᴮ", "O": "i"}
+
+
+def _abo_gt_yaz(al):
+    return "".join(_ABO_YAZ[x] for x in sorted(al, key="ABO".index))
+
+
+def _abo_fen(al):
+    s = set(al)
+    if s == {"A", "B"}:
+        return "AB"
+    if "A" in s:
+        return "A"
+    if "B" in s:
+        return "B"
+    return "O"
+
+
+_ABO_FEN_GT = {"A": [("A", "A"), ("A", "O")], "B": [("B", "B"), ("B", "O")], "AB": [("A", "B")], "O": [("O", "O")]}
+
+
+def _abo_cocuk(al1, al2):
+    say = {}
+    for x in al1:
+        for y in al2:
+            f = _abo_fen((x, y))
+            say[f] = say.get(f, 0) + 1
+    return {f: Fraction(s, 4) for f, s in say.items()}
+
+
+_TAVSAN_SIRA = ["C", "cᶜʰ", "cʰ", "c"]
+_TAVSAN_AD = {"C": "tam renkli", "cᶜʰ": "şinşila", "cʰ": "Himalaya", "c": "albino"}
+
+
+def _tavsan_fen(a1, a2):
+    return _TAVSAN_AD[min(a1, a2, key=_TAVSAN_SIRA.index)]
+
+
+def sayfa_mendel():
+    st.title("13 · Mendel: monohibrit çaprazlama ve Mendel'den sapmalar")
+    st.markdown("""
+**Gregor Mendel** bezelyelerle yaptığı çaprazlamaların sonuçlarını 1865'te sundu, 1866'da yayımladı.
+Bir özelliği (ör. çiçek rengi) taşıyan **bir allel çiftinin** kalıtımını izleyen çaprazlamaya
+**monohibrit çaprazlama** denir.""")
+    kartlar([("P (ebeveyn)", "Çaprazlamaya başlanan saf döl (homozigot) bireyler"),
+             ("F1", "P çaprazlamasının yavruları; hepsi heterozigottur"),
+             ("F2", "F1 bireylerinin kendilenmesi ya da kendi aralarında çaprazlanmasıyla oluşan döl"),
+             ("Saf döl (arı döl)", "Kendilendiğinde hep aynı fenotipi veren homozigot birey")])
+    st.subheader("Ayrılma (segregasyon) ilkesi")
+    st.markdown("""
+Her birey bir özellik için **iki allel** taşır. Gamet oluşurken (mayozda) bu iki allel **birbirinden
+ayrılır**; her gamete **yalnız bir allel** geçer. Döllenmede iki gamet birleşir ve yavru yeniden iki
+allel taşır. Hangi gametin hangisiyle birleşeceği **rastgeledir**; olasılıkları **Punnett karesi**
+ile buluruz.""")
+    ipucu("Mendel'in sırrı: alleller boya gibi karışmaz. F1'de görünmeyen özellik F2'de aynen geri gelir.")
+
+    # ----------------------------------------------------------------- Punnett laboratuvarı
+    st.header("🧪 Punnett laboratuvarı")
+    st.markdown("Bir örnek ve iki ebeveyn seçin. Punnett karesi, oranlar ve rastgele yavru "
+                "simülasyonu kendiliğinden hesaplanır.")
+    c1, c2, c3 = st.columns([1.6, 1, 1])
+    ornek = c1.selectbox("Örnek ve kalıtım şekli", list(_MD_ORNEK), key="md_ornek")
+    o = _MD_ORNEK[ornek]
+    secenek = [k for k in (2, 1, 0) if o["fen"][k][2]]
+    etiket = {k: f"{_md_gt(o, k)} · {o['fen'][k][0]}" for k in (2, 1, 0)}
+    vars1 = 1 if 1 in secenek else 0
+    k1 = c2.selectbox("♀ Ebeveyn 1", secenek, index=secenek.index(vars1), format_func=lambda k: etiket[k], key="md_p1")
+    k2 = c3.selectbox("♂ Ebeveyn 2", secenek, index=secenek.index(vars1), format_func=lambda k: etiket[k], key="md_p2")
+    hucre, html, g1, g2 = _md_punnett(o, k1, k2)
+    gt, fen = _md_ozet(o, hucre)
+    d1, d2 = st.columns([1.1, 1])
+    with d1:
+        st.markdown(f"**Gametler:** ♀ {', '.join(g1)}   ·   ♂ {', '.join(g2)}")
+        st.markdown(html, unsafe_allow_html=True)
+    with d2:
+        st.markdown(f"**Kalıtım şekli:** {_MD_TIP_AD[o['tip']]}")
+        st.markdown("**Genotip oranı:** " + " : ".join(f"{s} {_md_gt(o, k)}" for k, s in gt.items()))
+        olu = sum(s for k, s in gt.items() if not o["fen"][k][2])
+        st.markdown("**Fenotip oranı:** " + _md_oran(list(fen.values())) + "  (" +
+                    ", ".join(f"{ad}" for ad in fen) + ")")
+        if olu:
+            st.markdown(f"**Ölen:** 4 yavrudan {olu}'i ({_md_gt(o, [k for k in gt if not o['fen'][k][2]][0])}); "
+                        f"oran yaşayanlar arasında hesaplanır.")
+        kutu(o["not_"])
+
+    st.markdown("**Rastgele yavru üret:** Gerçek bir çaprazlamada oranlar tam çıkmaz; yavru sayısı arttıkça beklenene yaklaşır.")
+    s1, s2 = st.columns([2, 1])
+    n = s1.select_slider("Döllenme sayısı", [8, 20, 40, 100, 200, 500, 1000], value=40, key="md_n")
+    if s2.button("🎲 Yavruları üret", key="md_uret") or "md_sim" not in st.session_state \
+            or st.session_state.get("md_sim_anahtar") != (ornek, k1, k2, n):
+        st.session_state.md_sim = rng().multinomial(n, [0.25] * 4).tolist()
+        st.session_state.md_sim_anahtar = (ornek, k1, k2, n)
+    say = st.session_state.md_sim
+    gozlenen, beklenen = {}, {}
+    for kk, s in zip(hucre, say):
+        ad, renk, yasar = o["fen"][kk]
+        etk = ad if yasar else f"ölen ({_md_gt(o, kk)})"
+        gozlenen[etk] = gozlenen.get(etk, 0) + s
+        beklenen[etk] = beklenen.get(etk, 0) + n / 4
+    fig = go.Figure([go.Bar(name="Gözlenen", x=list(gozlenen), y=list(gozlenen.values()), marker_color=MAVI,
+                            text=list(gozlenen.values()), textposition="outside"),
+                     go.Bar(name="Beklenen", x=list(beklenen), y=list(beklenen.values()), marker_color=TURUNCU,
+                            text=[f"{v:g}" for v in beklenen.values()], textposition="outside")])
+    fig.update_layout(barmode="group", height=320, margin=dict(t=30, b=30, l=40, r=10), yaxis_title="Yavru sayısı")
+    ciz(fig, 320)
+    if any(not o["fen"][k][2] for k in hucre):
+        yasayan = sum(v for k_, v in gozlenen.items() if not k_.startswith("ölen"))
+        st.caption(f"Doğan (ya da hayatta kalan) yavru: {yasayan}. Ölenler sayıma girmez; bu yüzden oran değişir.")
+
+    # ----------------------------------------------------------------- Test çaprazlaması oyunu
+    st.header("🔍 Test çaprazlaması: gizli genotipi bul")
+    st.markdown("""
+Mor çiçekli bir bezelyenin genotipi **MM** mi **Mm** mi? Görünüşten anlaşılmaz. Bitkiyi **beyaz (mm)**
+bir bitkiyle çaprazlarız: buna **test çaprazlaması** denir.
+- MM × mm → yavruların **hepsi mor**
+- Mm × mm → **1 mor : 1 beyaz**""")
+    if "md_gizli" not in st.session_state:
+        st.session_state.md_gizli = "MM" if rng().random() < 0.5 else "Mm"
+        st.session_state.md_test = None
+        st.session_state.md_tahmin = None
+    t1, t2 = st.columns([2, 1])
+    ny = t1.slider("Kaç yavru bakalım?", 1, 30, 4, key="md_ny")
+    if t2.button("🌱 Test çaprazlamasını yap", key="md_testbtn"):
+        p_beyaz = 0.0 if st.session_state.md_gizli == "MM" else 0.5
+        b = int(rng().binomial(ny, p_beyaz))
+        st.session_state.md_test = (ny - b, b)
+    if st.session_state.md_test:
+        mor, beyaz = st.session_state.md_test
+        st.markdown(f"**Sonuç:** {mor} mor, {beyaz} beyaz yavru  " +
+                    _md_nokta("#7E57C2", 16) * min(mor, 30) + " " + _md_nokta("#FFFFFF", 16) * min(beyaz, 30),
+                    unsafe_allow_html=True)
+        tah = st.radio("Tahmininiz", ["MM", "Mm"], index=None, horizontal=True, key="md_tah")
+        if tah:
+            if tah == st.session_state.md_gizli:
+                st.success(f"✅ Doğru! Bitki {st.session_state.md_gizli}.")
+            else:
+                st.error(f"❌ Bitki aslında {st.session_state.md_gizli}.")
+            if beyaz:
+                st.info("Tek bir beyaz yavru bile bitkinin m alleli taşıdığını, yani **Mm** olduğunu kesin gösterir.")
+            else:
+                st.info(f"Hiç beyaz çıkmadı. Bitki Mm olsaydı {mor} yavrunun hepsinin mor çıkma olasılığı "
+                        f"(1/2)^{mor} = {0.5 ** mor:.4f} olurdu. Yavru sayısı arttıkça karar daha güvenilir olur.")
+    if st.button("🔄 Yeni gizli bitki", key="md_yeni"):
+        for k in ("md_gizli", "md_test", "md_tah"):
+            st.session_state.pop(k, None)
+        st.rerun()
+
+    # ----------------------------------------------------------------- Sapmalar
+    st.header("Mendel'den sapmalar")
+    st.markdown("""
+Mendel'in incelediği özelliklerde bir allel diğerine **tam baskındı**. Sonradan, aynı ayrılma ilkesine
+uyan ama **oranları farklı çıkan** kalıtım şekilleri bulundu. Bunlara **Mendel'den sapmalar** denir.
+Alleller yine ayrılır, yine rastgele birleşir; değişen, **heterozigotun görünüşü** ya da **bazı
+genotiplerin yaşayamamasıdır**.""")
+    st.markdown(html_md_sapmalar(), unsafe_allow_html=True)
+    uyari("Kalıtım şekline <b>renge bakarak değil, yavru oranlarına bakarak</b> karar verin. "
+          "Pembe çiçek her zaman eksik baskınlık değildir: pembe × pembe → 3 pembe : 1 beyaz çıkıyorsa "
+          "bu tam baskınlıktır.")
+
+    st.subheader("🌸 Ayşe'nin bahçesi: boya karışımı mı, Mendel mi?")
+    st.markdown("""
+Ayşe kırmızı ve beyaz akşam sefalarını yan yana dikti; ertesi yıl pembe çiçekler çıktı. Ayşe
+"kırmızı ile beyaz boya gibi karıştı" diyor. İki açıklamanın tahminlerini kuşak kuşak karşılaştırın.""")
+    model = st.radio("Açıklama", ["Boya karışımı", "Mendel (eksik baskınlık)"], horizontal=True, key="md_model")
+    kus = ["P: kırmızı × beyaz", "F1", "F2 (pembe × pembe)", "F3 (pembeler kendilenince)"]
+    if model == "Boya karışımı":
+        veri = {"kırmızı": [50, 0, 0, 0], "pembe": [0, 100, 100, 100], "beyaz": [50, 0, 0, 0]}
+        acik = ("Boya karışsaydı kırmızı ve beyaz bir daha <b>hiç</b> görünmezdi; pembeden hep pembe çıkardı. "
+                "Gerçekte F2'de kırmızı ve beyaz <b>geri gelir</b>. Bu model yanlıştır.")
+    else:
+        veri = {"kırmızı": [50, 0, 25, 25], "pembe": [0, 100, 50, 50], "beyaz": [50, 0, 25, 25]}
+        acik = ("Alleller karışmaz, ayrı kalır. F1 (KB) pembedir; F2'de KK kırmızı, KB pembe, BB beyaz "
+                "→ <b>1 : 2 : 1</b>. Her kuşakta pembeler yeniden açılım gösterir.")
+    renk = {"kırmızı": "#D32F2F", "pembe": "#F48FB1", "beyaz": "#E0E0E0"}
+    fig = go.Figure([go.Bar(name=k, x=kus, y=v, marker_color=renk[k], marker_line_color="#555", marker_line_width=1)
+                     for k, v in veri.items()])
+    fig.update_layout(barmode="stack", height=300, yaxis_title="Yüzde (%)", margin=dict(t=20, b=30, l=40, r=10))
+    ciz(fig, 300)
+    kutu(acik)
+
+    # ----------------------------------------------------------------- ABO
+    st.header("🩸 Çok allellik ve eş baskınlık: ABO kan grubu")
+    st.markdown("""
+ABO kan grubu **üç allelle** belirlenir: **Iᴬ**, **Iᴮ** ve **i**. Iᴬ ile Iᴮ birbirine **eş baskındır**
+(birlikte AB grubunu verir); ikisi de **i**'ye baskındır. Bir insan bu üç allelden en fazla **ikisini**
+taşır.""")
+    tablo(pd.DataFrame({"Kan grubu (fenotip)": ["A", "B", "AB", "O"],
+                        "Olası genotipler": ["IᴬIᴬ, Iᴬi", "IᴮIᴮ, Iᴮi", "IᴬIᴮ", "ii"]}))
+    sek1, sek2 = st.tabs(["Genotipten çocuklar", "Bu bebek bu aileden olabilir mi?"])
+    with sek1:
+        gts = [("A", "A"), ("A", "O"), ("B", "B"), ("B", "O"), ("A", "B"), ("O", "O")]
+        a1, a2 = st.columns(2)
+        an = a1.selectbox("Anne genotipi", gts, index=1, format_func=lambda g: f"{_abo_gt_yaz(g)} ({_abo_fen(g)})", key="abo_an")
+        ba = a2.selectbox("Baba genotipi", gts, index=3, format_func=lambda g: f"{_abo_gt_yaz(g)} ({_abo_fen(g)})", key="abo_ba")
+        bas = '<th style="padding:6px">♀ \\ ♂</th>' + "".join(f'<th style="padding:6px">{_ABO_YAZ[y]}</th>' for y in ba)
+        gov = ""
+        for x in an:
+            gov += f'<tr><th style="padding:6px">{_ABO_YAZ[x]}</th>' + "".join(
+                f'<td style="padding:6px 12px;border:1px solid #bbb;text-align:center"><b>{_abo_gt_yaz((x, y))}</b><br>'
+                f'{_abo_fen((x, y))} grubu</td>' for y in ba) + "</tr>"
+        st.markdown(f'<table style="border-collapse:collapse;margin:6px auto;font-size:15px"><tr>{bas}</tr>{gov}</table>',
+                    unsafe_allow_html=True)
+        oc = _abo_cocuk(an, ba)
+        st.markdown("**Çocukların kan grubu olasılıkları:** " +
+                    ", ".join(f"{f}: {p.numerator}/{p.denominator}" for f, p in sorted(oc.items())))
+    with sek2:
+        b1, b2, b3 = st.columns(3)
+        fa = b1.selectbox("Anne kan grubu", ["A", "B", "AB", "O"], key="abo_fa")
+        fb = b2.selectbox("Baba kan grubu", ["A", "B", "AB", "O"], index=1, key="abo_fb")
+        fc = b3.selectbox("Bebeğin kan grubu", ["A", "B", "AB", "O"], index=3, key="abo_fc")
+        olasi = []
+        for g1_ in _ABO_FEN_GT[fa]:
+            for g2_ in _ABO_FEN_GT[fb]:
+                if fc in _abo_cocuk(g1_, g2_):
+                    olasi.append((g1_, g2_))
+        if olasi:
+            st.success(f"✅ Olabilir. Gereken ebeveyn genotipleri: " +
+                       "; ".join(f"anne {_abo_gt_yaz(x)}, baba {_abo_gt_yaz(y)}" for x, y in olasi))
+        else:
+            tum = sorted({f for g1_ in _ABO_FEN_GT[fa] for g2_ in _ABO_FEN_GT[fb] for f in _abo_cocuk(g1_, g2_)})
+            st.error(f"❌ Olamaz. {fa} × {fb} ailesinin çocukları yalnız şu gruplarda olabilir: {', '.join(tum)}.")
+        st.caption("Not: Kan grubu yalnız dışlama yapabilir; \"olabilir\" sonucu bebeğin o aileye ait olduğunu kanıtlamaz.")
+
+    st.subheader("🐇 Dört allelli bir seri: tavşanda kürk rengi")
+    st.markdown("Baskınlık sırası: **C** (tam renkli) > **cᶜʰ** (şinşila) > **cʰ** (Himalaya) > **c** (albino).")
+    tv = [(a, b) for i, a in enumerate(_TAVSAN_SIRA) for b in _TAVSAN_SIRA[i:]]
+    v1, v2 = st.columns(2)
+    t_1 = v1.selectbox("Tavşan 1", tv, index=tv.index(("cᶜʰ", "c")), format_func=lambda g: f"{g[0]}{g[1]} ({_tavsan_fen(*g)})", key="tv1")
+    t_2 = v2.selectbox("Tavşan 2", tv, index=tv.index(("cʰ", "c")), format_func=lambda g: f"{g[0]}{g[1]} ({_tavsan_fen(*g)})", key="tv2")
+    sy = {}
+    for x in t_1:
+        for y in t_2:
+            f = _tavsan_fen(x, y)
+            sy[f] = sy.get(f, 0) + 1
+    st.markdown("**Yavru fenotip oranı:** " + _md_oran(list(sy.values())) + "  (" + ", ".join(sy) + ")")
+    ipucu("Himalaya tavşanında pigment yapan enzim sıcaklığa duyarlıdır: yalnız soğuk uçlarda (kulak, burun, "
+          "ayak, kuyruk) çalışır. Sırtı tıraş edilip buz konan yerde koyu tüy çıkar. Fenotip = Genotip + Çevre.")
+
+    # ----------------------------------------------------------------- Oran dedektifi
+    st.header("🕵️ Oran dedektifi: Mendel mi, sapma mı?")
+    st.markdown("Bir çaprazlamanın yavru sayıları geldi. Oranı bulun ve kalıtım şeklini seçin.")
+    if "md_ded" not in st.session_state:
+        _md_ded_yeni()
+    d = st.session_state.md_ded
+    st.markdown(f"**Çaprazlama:** {d['metin']}  \n**Yavrular:** {d['sonuc']}")
+    sec = st.radio("Kalıtım şekli", _MD_DED_SEC, index=None, key=f"md_ded_c{d['no']}")
+    if sec:
+        if sec == d["dogru"]:
+            st.success(f"✅ Doğru! {d['aciklama']}")
+        else:
+            st.error(f"❌ Doğrusu: **{d['dogru']}**. {d['aciklama']}")
+    st.button("🎲 Yeni çaprazlama", on_click=_md_ded_yeni, key="md_ded_yeni")
+
+    alistirma_blogu("mendel", "Mendel ve monohibrit çaprazlama", gen_mendel)
+
+
+_MD_DED_SEC = ["Tam baskınlık (Mendel'e uyar)", "Test çaprazlaması (Mendel'e uyar)", "Eksik baskınlık",
+               "Eş baskınlık", "Letal allel"]
+
+
+def _md_ded_yeni():
+    r = rng()
+    tip = _sec(r, ["tam", "test", "eksik", "es", "letal", "tam_pembe"])
+    if tip == "tam":
+        b = _sec(r, [("mor", "beyaz", "bezelye çiçeği"), ("kırmızı", "sarı", "domates meyvesi"), ("mor", "sarı", "mısır tanesi")])
+        n = int(r.integers(30, 100)) * 4
+        x = int(r.binomial(n, 0.75))
+        d = dict(metin=f"{b[0]} × {b[0]} ({b[2]})", sonuc=f"{x} {b[0]}, {n - x} {b[1]}",
+                 dogru=_MD_DED_SEC[0], aciklama=f"{x} : {n - x} ≈ 3 : 1. İki ebeveyn de heterozigot.")
+    elif tip == "tam_pembe":
+        n = int(r.integers(30, 80)) * 4
+        x = int(r.binomial(n, 0.75))
+        d = dict(metin="pembe × pembe (bir süs bitkisi)", sonuc=f"{x} pembe, {n - x} beyaz; hiç kırmızı yok",
+                 dogru=_MD_DED_SEC[0], aciklama=f"{x} : {n - x} ≈ 3 : 1 ve kırmızı yok: pembe tam baskın. "
+                                                "Renge değil orana bakılır!")
+    elif tip == "test":
+        n = int(r.integers(20, 70)) * 2
+        x = int(r.binomial(n, 0.5))
+        d = dict(metin="mor × beyaz (bezelye)", sonuc=f"{x} mor, {n - x} beyaz",
+                 dogru=_MD_DED_SEC[1], aciklama=f"{x} : {n - x} ≈ 1 : 1 → Mm × mm.")
+    elif tip in ("eksik", "es"):
+        n = int(r.integers(30, 100)) * 4
+        a, b_, c = r.multinomial(n, [0.25, 0.5, 0.25]).tolist()
+        if tip == "eksik":
+            d = dict(metin="pembe × pembe (aslanağzı)", sonuc=f"{a} kırmızı, {b_} pembe, {c} beyaz",
+                     dogru=_MD_DED_SEC[2], aciklama="≈ 1 : 2 : 1 ve heterozigot ara renkte (pembe).")
+        else:
+            d = dict(metin="kırçıl × kırçıl (Shorthorn sığırı)", sonuc=f"{a} kırmızı, {b_} kırçıl, {c} beyaz",
+                     dogru=_MD_DED_SEC[3], aciklama="≈ 1 : 2 : 1 ve heterozigotta iki renk ayrı ayrı görünüyor (kırçıl).")
+    else:
+        n = int(r.integers(30, 90)) * 3
+        x = int(r.binomial(n, 2 / 3))
+        d = dict(metin="sarı × sarı (fare)", sonuc=f"{x} sarı, {n - x} gri",
+                 dogru=_MD_DED_SEC[4], aciklama=f"{x} : {n - x} ≈ 2 : 1. SS embriyoda ölür.")
+    d["no"] = st.session_state.get("md_ded", {}).get("no", 0) + 1
+    st.session_state.md_ded = d
+
+
+# ---------------------------------------------------------------------------
+def _kesir(p):
+    p = Fraction(p).limit_denominator(64)
+    return "1" if p == 1 else "0" if p == 0 else f"{p.numerator}/{p.denominator}"
+
+
+def gen_mendel(r):
+    n4 = int(r.integers(40, 200)) * 4
+    n3 = int(r.integers(20, 80)) * 3
+    n2 = int(r.integers(20, 100)) * 2
+    ozellik = _sec(r, [("bezelyede mor çiçek", "beyaz çiçek", "M", "m"), ("domateste kırmızı meyve", "sarı meyve", "K", "k"),
+                       ("koyunda beyaz yapağı", "siyah yapağı", "B", "b"), ("mısırda mor tane", "sarı tane", "M", "m")])
+    bas, ces, A, a = ozellik
+    an = _sec(r, [("A", "O"), ("A", "A"), ("B", "O"), ("A", "B"), ("O", "O"), ("B", "B")])
+    ba = _sec(r, [("A", "O"), ("B", "O"), ("A", "B"), ("O", "O"), ("B", "B")])
+    hedef = _sec(r, ["A", "B", "AB", "O"])
+    p_abo = _abo_cocuk(an, ba).get(hedef, Fraction(0))
+    yanlis_abo = [x for x in ["0", "1/4", "1/2", "3/4", "1"] if x != _kesir(p_abo)]
+    sabit = [
+        soru_sayi(f"{bas.capitalize()} ({A}), {ces} ({a}) özelliğine baskındır. {A}{a} × {A}{a} çaprazlamasından {n4} yavru "
+                  f"elde ediliyor. Kaç yavrunun fenotipi “{ces}” olur?", n4 // 4,
+                  [_md(f"{A}{a} × {A}{a} → 1 {A}{A} : 2 {A}{a} : 1 {a}{a}. “{ces.capitalize()}” yalnız {a}{a}:"),
+                   _tx(rf"{n4}\times\frac{{1}}{{4}} = {n4 // 4}")],
+                  yanlis=[n4 // 2, 3 * n4 // 4, n4 // 3], ondalik=0),
+        soru_sayi(f"Akşam sefasında çiçek rengi eksik baskınlıkla kalıtılır (KK kırmızı, KB pembe, BB beyaz). "
+                  f"Pembe × pembe çaprazlamasından {n4} bitki elde ediliyor. Kaç bitkinin pembe olması beklenir?", n4 // 2,
+                  [_md("KB × KB → 1 KK : 2 KB : 1 BB. Pembe = KB = 2/4:"), _tx(rf"{n4}\times\frac{{1}}{{2}} = {n4 // 2}")],
+                  yanlis=[3 * n4 // 4, n4 // 4, n4], ondalik=0),
+        soru_sayi(f"Farede sarı kürk alleli (S) homozigot olduğunda embriyoda öldürür. Sarı × sarı çiftleştirmelerinden "
+                  f"{n3} yavru doğuyor. Kaçının sarı olması beklenir?", 2 * n3 // 3,
+                  [_md("Ss × Ss → 1 SS (ölür) : 2 Ss (sarı) : 1 ss (gri). Doğanlar arasında 2 sarı : 1 gri:"),
+                   _tx(rf"{n3}\times\frac{{2}}{{3}} = {2 * n3 // 3}")],
+                  yanlis=[3 * n3 // 4, n3 // 2, n3 // 3], ondalik=0),
+        soru_sayi(f"{A}{a} genotipli bir bitki {a}{a} ile test çaprazlamasına alınıyor ve {n2} yavru elde ediliyor. "
+                  f"Kaç yavrunun fenotipi “{ces}” olur?", n2 // 2,
+                  [_md(f"{A}{a} × {a}{a} → 1 {A}{a} : 1 {a}{a}:"), _tx(rf"{n2}\times\frac{{1}}{{2}} = {n2 // 2}")],
+                  yanlis=[n2 // 4, 3 * n2 // 4, n2], ondalik=0),
+        _secim(r, f"{A}{a} × {A}{a} çaprazlamasından çıkan baskın fenotipli bir yavrunun heterozigot ({A}{a}) olma olasılığı nedir?",
+               "2/3", ["1/2", "1/4", "3/4"],
+               [f"Baskın fenotipliler: 1 {A}{A} + 2 {A}{a} = 3. Bunların 2'si heterozigot → **2/3**."]),
+        _secim(r, f"Anne {_abo_gt_yaz(an)}, baba {_abo_gt_yaz(ba)} genotiplidir. Çocuklarının {hedef} grubu olma olasılığı nedir?",
+               _kesir(p_abo), yanlis_abo,
+               [f"Punnett karesindeki 4 hücre: " + ", ".join(f"{_abo_gt_yaz((x, y))} ({_abo_fen((x, y))})" for x in an for y in ba) +
+                f". {hedef} grubu olasılığı **{_kesir(p_abo)}**."]),
+        _secim(r, "Kırçıl (KB) bir inek kırmızı (KK) bir boğayla çiftleşiyor. Buzağının kırçıl olma olasılığı nedir?",
+               "1/2", ["1/4", "3/4", "1"], ["KB × KK → 1 KK : 1 KB → **1/2**."]),
+    ]
+    havuz = [
+        ("Mendel'in ayrılma ilkesine göre hangisi doğrudur?", "Allel çifti gamet oluşurken ayrılır, her gamete bir allel geçer",
+         ["Alleller yavruda boya gibi karışır", "Her gamete iki allel geçer", "Baskın allel çekinik alleli yok eder"],
+         "Ayrılma (segregasyon) ilkesi."),
+        ("Saf döl mor (MM) × beyaz (mm) çaprazlamasında F1 bitkileri nasıldır?", "Hepsi Mm ve mor",
+         ["Hepsi MM ve mor", "Yarısı mor, yarısı beyaz", "Hepsi pembe"], "Her yavru bir M ve bir m alır."),
+        ("Tam baskınlıkta F2 fenotip oranı nedir?", "3 : 1", ["1 : 2 : 1", "1 : 1", "2 : 1"], "Aa × Aa → 3 baskın : 1 çekinik."),
+        ("Eksik baskınlıkta F2 fenotip oranı nedir?", "1 : 2 : 1", ["3 : 1", "1 : 1", "2 : 1"], "Her genotip ayrı fenotip verir."),
+        ("Baskın görünen letal allelde (sarı fare) sarı × sarı yavru oranı nedir?", "2 sarı : 1 gri",
+         ["3 sarı : 1 gri", "1 sarı : 1 gri", "1 : 2 : 1"], "SS ölür; kalan 2 Ss : 1 ss."),
+        ("Baskın fenotipli bir bireyin homozigot mu heterozigot mu olduğunu anlamak için hangi çaprazlama yapılır?",
+         "Homozigot çekinik bireyle test çaprazlaması", ["Baskın homozigotla çaprazlama", "Kendisiyle aynı fenotiple çaprazlama",
+                                                       "Hiçbiri, görünüşünden anlaşılır"], "Çekinik yavru çıkarsa birey heterozigottur."),
+        ("Akşam sefasında kırmızı × beyaz → pembe F1. Pembe × pembe → kırmızı, pembe ve beyaz. Bu sonuç neyi gösterir?",
+         "Alleller karışmamış, ayrı kalmıştır", ["Alleller boya gibi karışmıştır", "Mutasyon olmuştur", "Pembe allel yeni oluşmuştur"],
+         "Kırmızı ve beyaz F2'de geri gelir: eksik baskınlık, karışma kalıtımı değil."),
+        ("Kırçıl sığırda kırmızı ve beyaz kıllar ayrı ayrı görülür. Bu kalıtım şekli nedir?", "Eş baskınlık (kodominantlık)",
+         ["Eksik baskınlık", "Tam baskınlık", "Letal allel"], "İki allelin ürünü de ayrı ayrı görünür."),
+        ("AB kan grubu hangi kalıtım şekline örnektir?", "Eş baskınlık", ["Eksik baskınlık", "Letal allel", "Tam baskınlık"],
+         "Iᴬ ve Iᴮ birlikte, ayrı ayrı etkisini gösterir."),
+        ("ABO kan grubunda popülasyonda kaç allel vardır, bir insan en fazla kaçını taşır?", "3 allel; en fazla 2",
+         ["2 allel; 2", "4 allel; 4", "3 allel; 3"], "Çok allellik: popülasyonda çok allel, bireyde 2."),
+        ("Anne AB, baba O grubu ise hangi kan grubunda çocukları OLAMAZ?", "O", ["A", "B", "Hepsi olabilir"],
+         "IᴬIᴮ × ii → Iᴬi (A) ya da Iᴮi (B)."),
+        ("Heterozigot (Aa) mısır bitkileri kendileniyor; aa fideler klorofilsiz olup ölüyor. Hayatta kalan yeşil fidelerin kaçta kaçı taşıyıcıdır?",
+         "2/3", ["1/2", "1/4", "3/4"], "Yeşiller: 1 AA + 2 Aa → 2/3 taşıyıcı."),
+        ("İki pembe çiçekli bitkiden 3 pembe : 1 beyaz yavru çıktı, hiç kırmızı yok. Kalıtım şekli nedir?", "Tam baskınlık",
+         ["Eksik baskınlık", "Eş baskınlık", "Letal allel"], "Oran 3 : 1; renk pembe olsa da tam baskınlık."),
+        ("Pembe aslanağzı satan bir fidanlık her yıl %100 pembe fide almak için hangi çaprazlamayı yapmalıdır?",
+         "Kırmızı × beyaz", ["Pembe × pembe", "Pembe × beyaz", "Kırmızı × pembe"], "KK × BB → hepsi KB (pembe)."),
+        ("Normal pigmentli anne ve babanın albino (aa) çocuğu doğdu. İkinci çocuğun albino olma olasılığı nedir?", "1/4",
+         ["1/2", "0", "3/4"], "Aa × Aa; her doğum bağımsızdır."),
+        ("Tavşanda C > cᶜʰ > cʰ > c. cᶜʰc × cʰc çaprazlamasında yavruların fenotip oranı nedir?",
+         "2 şinşila : 1 Himalaya : 1 albino", ["1 : 1 : 1 : 1", "3 şinşila : 1 albino", "1 şinşila : 2 Himalaya : 1 albino"],
+         "cᶜʰcʰ, cᶜʰc (şinşila), cʰc (Himalaya), cc (albino)."),
+        ("Beyaz koç ve beyaz koyunlardan siyah kuzu doğması neyi gösterir?", "Koç ve koyun heterozigottur (Bb), bu Mendel'e uyar",
+         ["Mendel'e aykırı bir durumdur", "Kuzu mutanttır", "Eksik baskınlık vardır"], "Bb × Bb → 1/4 bb siyah."),
+    ]
+    havuz = [_secim(r, m, d, y, [c]) for m, d, y, c in havuz]
+    return _tamamla(r, sabit, havuz)
+
+
+TERIMLER += [
+    ("Monohibrit çaprazlama", "Tek bir özelliği belirleyen bir allel çiftinin kalıtımının izlendiği çaprazlama (ör. Aa × Aa)."),
+    ("Ayrılma (segregasyon) ilkesi", "Bir allel çiftinin gamet oluşumunda birbirinden ayrılması; her gamete yalnız bir allel geçer."),
+    ("Punnett karesi", "Ebeveyn gametlerinin olası birleşmelerini ve yavru oranlarını gösteren tablo."),
+    ("Test çaprazlaması", "Baskın fenotipli bir bireyin genotipini anlamak için homozigot çekinik bireyle çaprazlanması."),
+    ("Geri çaprazlama", "F1 bireyinin ebeveynlerinden biriyle (ya da onun genotipindeki bir bireyle) çaprazlanması."),
+    ("Eksik baskınlık", "Heterozigotun iki homozigotun arası bir fenotip göstermesi (ör. kırmızı × beyaz → pembe akşam sefası)."),
+    ("Eş baskınlık (kodominantlık)", "Heterozigotta iki allelin ürününün de ayrı ayrı görünmesi (ör. kırçıl sığır, AB kan grubu)."),
+    ("Çok allellik", "Bir gen için popülasyonda ikiden fazla allel bulunması; bir birey en fazla iki allel taşır (ör. ABO kan grubu)."),
+    ("Letal allel", "Belirli bir genotipte bireyin ölümüne yol açan allel (ör. sarı farede SS, mısırda aa beyaz fide)."),
+]
+
+
 # ===========================================================================
 # Gezinme
 # ===========================================================================
@@ -4288,8 +4802,9 @@ SAYFALAR = [
     st.Page(sayfa_trans, title="10 · Transkripsiyon ve translasyon", url_path="transkripsiyon-translasyon"),
     st.Page(sayfa_dogma, title="11 · Replikasyon, genetik kod, mutasyon", url_path="replikasyon-genetik-kod"),
     st.Page(sayfa_kod, title="12 · Genetik kod ve kodon atölyesi", url_path="genetik-kod"),
-    st.Page(sayfa_terimler, title="13 · Terimler", url_path="terimler"),
-    st.Page(sayfa_tekrar, title="14 · Genel tekrar", url_path="genel-tekrar"),
+    st.Page(sayfa_mendel, title="13 · Mendel ve monohibrit çaprazlama", url_path="mendel"),
+    st.Page(sayfa_terimler, title="14 · Terimler", url_path="terimler"),
+    st.Page(sayfa_tekrar, title="15 · Genel tekrar", url_path="genel-tekrar"),
 ]
 gezinme = st.navigation(SAYFALAR)
 

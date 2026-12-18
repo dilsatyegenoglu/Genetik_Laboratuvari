@@ -28,8 +28,9 @@ uygulamasıdır. Bilgisayardan ve telefondan tarayıcıyla açılır. Bütün ş
 | 10 · Transkripsiyon ve translasyon | Kaydırıcıyla adım adım RNA polimeraz ve ribozom animasyonu (promotor, kalıp zincir, kodon–antikodon, P/A bölgeleri, peptit bağı, durdurma kodonu); mRNA olgunlaşması; replikasyon–transkripsiyon–translasyon karşılaştırması |
 | 11 · Replikasyon, genetik kod, mutasyon | Replikasyon, Meselson–Stahl simülasyonu; genetik kod tablosu; gen çevirici; mutasyon laboratuvarı |
 | 12 · Genetik kod ve kodon atölyesi | Neden üçlü (4¹–4⁴ karşılaştırması), kodun özellikleri, okuma çerçevesi ve çerçeve kayması, tıklanabilir kod tablosu ve dejenerelik grafiği; DNA → tamamlayıcı DNA → mRNA yazma alıştırması (baz baz kontrol, sık yapılan hatalara ipucu) ve mRNA → protein çevirme |
-| 13 · Terimler | Semboller, hafıza kartları, aranabilir sözlük |
-| 14 · Genel tekrar | Tüm konulardan karışık sorular |
+| 13 · Mendel ve monohibrit çaprazlama | Ayrılma ilkesi; Punnett laboratuvarı (tam, eksik ve eş baskınlık, baskın ve çekinik letal allel; Punnett karesi, genotip/fenotip oranı, rastgele yavru simülasyonu); test çaprazlaması oyunu (gizli genotip); Mendel'den sapmalar tablosu; Ayşe'nin bahçesi (boya karışımı mı, Mendel mi?); ABO kan grubu hesaplayıcı ve "bu bebek bu aileden olabilir mi?"; tavşanda dört allelli seri; oran dedektifi |
+| 14 · Terimler | Semboller, hafıza kartları, aranabilir sözlük |
+| 15 · Genel tekrar | Tüm konulardan karışık sorular |
 
 Her bölümün sonunda **10, 20 ya da 30 soruluk seçmeli alıştırma** vardır (öğrenci seçer). Yanıt seçilince kilitlenir, doğru/yanlış ve
 adım adım çözüm o zaman açılır. "Yeni sorular" düğmesiyle sınırsız soru üretilir.
